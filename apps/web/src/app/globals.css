@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f5ecdf;
+  --foreground: #182119;
+  --muted: #4f5c51;
+  --soft: #e5d5bd;
+  --surface: rgba(255, 250, 243, 0.92);
+  --surface-strong: #fffdf9;
+  --ink: #173025;
+  --accent: #b95e37;
+  --accent-soft: #f1ccb8;
+  --line: rgba(56, 49, 35, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-space-mono);
+}
+
+html {
+  background:
+    radial-gradient(circle at top left, rgba(228, 157, 122, 0.34), transparent 32%),
+    radial-gradient(circle at top right, rgba(122, 169, 139, 0.22), transparent 28%),
+    linear-gradient(180deg, #f9f2e9 0%, #f2e4d2 52%, #f8f3ea 100%);
+}
+
+body {
+  min-height: 100vh;
+  background: transparent;
+  color: var(--foreground);
+  font-family: var(--font-manrope), sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2), transparent 78%);
+  pointer-events: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(213, 123, 83, 0.28);
+}
+
+@layer components {
+  .app-card {
+    @apply rounded-[28px] border bg-white/90 shadow-[0_24px_80px_-34px_rgba(50,36,20,0.34)] backdrop-blur-xl;
+    border-color: var(--line);
+  }
+
+  .app-card-soft {
+    @apply rounded-[24px] border bg-[color:var(--surface)] shadow-[0_18px_60px_-34px_rgba(50,36,20,0.24)] backdrop-blur-xl;
+    border-color: var(--line);
+  }
+
+  .app-input {
+    @apply w-full rounded-2xl border bg-[color:var(--surface-strong)] px-4 py-3 text-sm text-[color:var(--foreground)] outline-none transition placeholder:text-[color:var(--muted)] focus:border-[color:var(--accent)] focus:ring-4 focus:ring-[rgba(185,94,55,0.14)];
+    border-color: var(--line);
+  }
+
+  .app-button {
+    @apply inline-flex items-center justify-center rounded-2xl bg-[color:var(--ink)] px-4 py-3 text-sm font-semibold text-white transition hover:translate-y-[-1px] hover:shadow-[0_18px_42px_-24px_rgba(23,35,28,0.9)] disabled:opacity-60;
+    color: white !important;
+  }
+
+  .app-button-secondary {
+    @apply inline-flex items-center justify-center rounded-2xl px-4 py-3 text-sm font-semibold text-[color:var(--foreground)] transition hover:bg-white;
+    background: color-mix(in srgb, var(--soft) 78%, white);
+    border: 1px solid var(--line);
+  }
+
+  .app-badge {
+    @apply rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em];
+    background: color-mix(in srgb, var(--accent-soft) 78%, white);
+    color: var(--accent);
+  }
+
+  .app-kicker {
+    @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-[color:var(--muted)];
+  }
+
+  .app-page {
+    @apply space-y-5;
+  }
+
+  .app-page-title {
+    @apply text-3xl font-semibold tracking-tight text-[color:var(--foreground)];
+  }
+
+  .app-page-copy {
+    @apply text-sm leading-6 text-[color:var(--muted)];
+  }
+}

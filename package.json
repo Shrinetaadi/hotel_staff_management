@@ -1,0 +1,18 @@
+{
+  "name": "hotel-staff-management",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=web",
+    "build": "npm run build --workspace=web",
+    "db:generate": "npm run db:generate --workspace=@osm/db",
+    "db:migrate": "npm run db:migrate --workspace=@osm/db",
+    "db:push": "npm run db:push --workspace=@osm/db",
+    "db:seed": "npm run db:seed --workspace=@osm/db",
+    "db:apply": "npm run db:apply --workspace=@osm/db",
+    "lint": "npm run lint --workspace=web"
+  }
+}
