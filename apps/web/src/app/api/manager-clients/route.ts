@@ -32,8 +32,8 @@ export async function POST(request: Request) {
     .from(users)
     .where(eq(users.id, parsed.data.managerUserId))
     .limit(1);
-  if (!target || (target.role !== "manager" && target.role !== "hod")) {
-    return NextResponse.json({ error: "User must be a manager or HOD" }, { status: 400 });
+  if (!target || target.role !== "manager") {
+    return NextResponse.json({ error: "User must be a manager" }, { status: 400 });
   }
   await db.insert(managerClients).values({
     managerUserId: parsed.data.managerUserId,

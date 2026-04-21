@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -37,13 +38,19 @@ export default function LoginPage() {
       <div className="mx-auto flex min-h-screen w-full max-w-5xl items-center justify-center">
         <div className="grid w-full gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <section className="app-card hidden p-8 lg:block">
-            <p className="app-kicker">Hotel staff management</p>
+            <Image
+              src="/catvision-logo.svg"
+              alt="Catvision logo"
+              width={220}
+              height={44}
+              priority
+            />
             <h1 className="mt-4 text-5xl font-semibold tracking-tight text-[color:var(--foreground)]">
-              Run field teams from a phone-first command deck.
+              Coordinate hotel field operations from one live workspace.
             </h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-[color:var(--muted)]">
-              Check-ins, tasks, attachments, and client coverage all stay visible without the cramped
-              spreadsheet feel.
+              Track attendance, assign tasks, review proof uploads, and monitor client-site coverage in
+              real time.
             </p>
             <div className="mt-8 grid gap-3 sm:grid-cols-3">
               {["Task dispatch", "Proof uploads", "Site attendance"].map((item) => (

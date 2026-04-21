@@ -1,5 +1,5 @@
 import { eq, inArray, and } from "drizzle-orm";
-import { managerClients, userSites, sites, users } from "@osm/db";
+import { managerClients, userSites, sites, users, hodManagers } from "@osm/db";
 import { getDb } from "./db";
 import type { SessionUser } from "./session";
 
@@ -14,6 +14,15 @@ export async function getManagerClientIds(managerUserId: string) {
     .from(managerClients)
     .where(eq(managerClients.managerUserId, managerUserId));
   return rows.map((r) => r.clientId);
+}
+
+export async function getHodManagerIds(hodUserId: string) {
+  const db = getDb();
+  const rows = await db
+    .select({ managerUserId: hodManagers.managerUserId })
+    .from(hodManagers)
+    .where(eq(hodManagers.hodUserId, hodUserId));
+  return rows.map((r) => r.managerUserId);
 }
 
 export async function getExecutiveSiteIds(userId: string) {
@@ -123,4 +132,30 @@ export async function listExecutivesForManager(managerUserId: string) {
     name: u.name,
     sites: sitesByUser.get(u.id) ?? [],
   }));
+}
+
+export async function listExecutivesForHod(hodUserId: string) {
+  const managerIds = await getHodManagerIds(hodUserId);
+  if (managerIds.length === 0) return [];
+  const nested = await Promise.all(
+    managerIds.map((managerId) => listExecutivesForManager(managerId)),
+  );
+  const byId = new Map<string, Awaited<ReturnType<typeof listExecutivesForManager>>[number]>();
+  for (const items of nested) {
+    for (const item of items) {
+      const existing = byId.get(item.id);
+      if (!existing) {
+        byId.set(item.id, item);
+        continue;
+      }
+      const seenSiteIds = new Set(existing.sites.map((s) => s.id));
+      for (const site of item.sites) {
+        if (!seenSiteIds.has(site.id)) {
+          existing.sites.push(site);
+          seenSiteIds.add(site.id);
+        }
+      }
+    }
+  }
+  return [...byId.values()];
 }

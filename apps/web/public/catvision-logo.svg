@@ -1,0 +1,12 @@
+<svg width="220" height="44" viewBox="0 0 220 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="44" height="44" rx="12" fill="#111827"/>
+  <path d="M12 22C12 16.477 16.477 12 22 12C27.523 12 32 16.477 32 22C32 27.523 27.523 32 22 32C16.477 32 12 27.523 12 22Z" fill="#22C55E"/>
+  <circle cx="22" cy="22" r="4.5" fill="#111827"/>
+  <path d="M19.2 15.4L22 12.6L24.8 15.4H19.2Z" fill="#22C55E"/>
+  <text x="56" y="19" fill="#111827" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="0.18em">
+    CATVISION
+  </text>
+  <text x="56" y="34" fill="#6B7280" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" font-weight="500">
+    Field Operations
+  </text>
+</svg>

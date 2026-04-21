@@ -87,6 +87,21 @@ export const managerClients = pgTable(
   }),
 );
 
+export const hodManagers = pgTable(
+  "hod_managers",
+  {
+    hodUserId: uuid("hod_user_id")
+      .references(() => users.id, { onDelete: "cascade" })
+      .notNull(),
+    managerUserId: uuid("manager_user_id")
+      .references(() => users.id, { onDelete: "cascade" })
+      .notNull(),
+  },
+  (t) => ({
+    pk: primaryKey({ columns: [t.hodUserId, t.managerUserId] }),
+  }),
+);
+
 export const userSites = pgTable(
   "user_sites",
   {
@@ -193,6 +208,7 @@ export const auditLogs = pgTable("audit_logs", {
 
 export const usersRelations = relations(users, ({ many }) => ({
   managerClients: many(managerClients),
+  hodManagers: many(hodManagers),
   userSites: many(userSites),
   tasksAssigned: many(tasks, { relationName: "task_assignee" }),
   tasksCreated: many(tasks, { relationName: "task_creator" }),
@@ -220,6 +236,17 @@ export const managerClientsRelations = relations(managerClients, ({ one }) => ({
   client: one(clients, {
     fields: [managerClients.clientId],
     references: [clients.id],
+  }),
+}));
+
+export const hodManagersRelations = relations(hodManagers, ({ one }) => ({
+  hod: one(users, {
+    fields: [hodManagers.hodUserId],
+    references: [users.id],
+  }),
+  manager: one(users, {
+    fields: [hodManagers.managerUserId],
+    references: [users.id],
   }),
 }));
 

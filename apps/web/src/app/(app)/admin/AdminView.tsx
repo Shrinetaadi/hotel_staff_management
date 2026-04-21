@@ -5,8 +5,10 @@ import { useCallback, useEffect, useState } from "react";
 export function AdminView() {
   const [domains, setDomains] = useState<{ id: string; domain: string }[]>([]);
   const [domInput, setDomInput] = useState("");
-  const [leads, setLeads] = useState<{ id: string; name: string; role: "hod" | "manager" }[]>([]);
+  const [hods, setHods] = useState<{ id: string; name: string }[]>([]);
+  const [managers, setManagers] = useState<{ id: string; name: string }[]>([]);
   const [clients, setClients] = useState<{ id: string; name: string }[]>([]);
+  const [hod, setHod] = useState("");
   const [mgr, setMgr] = useState("");
   const [cli, setCli] = useState("");
   const [email, setEmail] = useState("");
@@ -27,18 +29,8 @@ export function AdminView() {
     const mgrJson = await mgrRes.json();
     const cj = await c.json();
     if (d.ok) setDomains(dj.domains ?? []);
-    setLeads([
-      ...((hodRes.ok ? hodJson.users : []) ?? []).map((x: { id: string; name: string }) => ({
-        id: x.id,
-        name: x.name,
-        role: "hod" as const,
-      })),
-      ...((mgrRes.ok ? mgrJson.users : []) ?? []).map((x: { id: string; name: string }) => ({
-        id: x.id,
-        name: x.name,
-        role: "manager" as const,
-      })),
-    ]);
+    setHods((hodRes.ok ? hodJson.users : []) ?? []);
+    setManagers((mgrRes.ok ? mgrJson.users : []) ?? []);
     if (c.ok) setClients(cj.clients ?? []);
   }, []);
 
@@ -75,6 +67,18 @@ export function AdminView() {
     });
     const data = await res.json();
     setMsg(res.ok ? "Linked" : data.error);
+  }
+
+  async function linkHodManager(e: React.FormEvent) {
+    e.preventDefault();
+    setMsg(null);
+    const res = await fetch("/api/hod-managers", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ hodUserId: hod, managerUserId: mgr }),
+    });
+    const data = await res.json();
+    setMsg(res.ok ? "Hierarchy linked" : data.error);
   }
 
   async function createUser(e: React.FormEvent) {
@@ -130,17 +134,48 @@ export function AdminView() {
       </section>
 
       <section className="app-card p-5 space-y-3">
-        <h2 className="text-xl font-semibold text-[color:var(--foreground)]">Assign HOD or manager to client</h2>
+        <h2 className="text-xl font-semibold text-[color:var(--foreground)]">Assign HOD to manager</h2>
+        <form onSubmit={linkHodManager} className="grid gap-3 sm:grid-cols-3">
+          <select
+            value={hod}
+            onChange={(e) => setHod(e.target.value)}
+            className="app-input"
+          >
+            <option value="">HOD...</option>
+            {hods.map((h) => (
+              <option key={h.id} value={h.id}>
+                {h.name}
+              </option>
+            ))}
+          </select>
+          <select
+            value={mgr}
+            onChange={(e) => setMgr(e.target.value)}
+            className="app-input"
+          >
+            <option value="">Manager...</option>
+            {managers.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.name}
+              </option>
+            ))}
+          </select>
+          <button type="submit" className="app-button">Link</button>
+        </form>
+      </section>
+
+      <section className="app-card p-5 space-y-3">
+        <h2 className="text-xl font-semibold text-[color:var(--foreground)]">Assign manager to client</h2>
         <form onSubmit={linkManager} className="grid gap-3 sm:grid-cols-3">
           <select
             value={mgr}
             onChange={(e) => setMgr(e.target.value)}
             className="app-input"
           >
-            <option value="">HOD or manager…</option>
-            {leads.map((m) => (
+            <option value="">Manager...</option>
+            {managers.map((m) => (
               <option key={m.id} value={m.id}>
-                {m.name} ({m.role === "hod" ? "HOD" : "Manager"})
+                {m.name}
               </option>
             ))}
           </select>
